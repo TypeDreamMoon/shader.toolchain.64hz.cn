@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "d33b8fd5cc28d66f050f8a83370b98c88d2de377ebc8839b6b546beb453d9207",
-  "sourceRevision": "0c4e9e0650420ecad6e96e55998fb11eafebf1e2",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/bridge.md",

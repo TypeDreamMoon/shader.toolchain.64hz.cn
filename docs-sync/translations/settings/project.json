@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "06b433c14a31fae93798bba149a7a2dee9e3c7cc817b7e387853dc17db08cad4",
-  "sourceRevision": "0c4e9e0650420ecad6e96e55998fb11eafebf1e2",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/settings/project.md",

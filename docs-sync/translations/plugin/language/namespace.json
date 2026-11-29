@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "c1e5537cd5cb136b91231c575c28176b9854428b9b34f6dce0ff978d7b1ea0e1",
-  "sourceRevision": "ef80c89352d0e7a8571f0e651f3b664930ef4e97",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/language/namespace.md",

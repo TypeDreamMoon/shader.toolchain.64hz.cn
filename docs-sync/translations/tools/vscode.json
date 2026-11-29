@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "c3bf725edad4e6ffaa78a3ddb8be9f5f269a846484fa825b8d0d4ad51243e8df",
-  "sourceRevision": "5533fecff05dff170130ce5a4b8c7556742c5fd9",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/vscode.md",

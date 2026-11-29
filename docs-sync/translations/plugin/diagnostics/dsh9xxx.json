@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "fa96cdf508533c6c823ca78db7d0f8c30ba2b3129471cdff375be932bf4cb7b1",
-  "sourceRevision": "90756f1edfe6b81996917286227c71d9d8a5f664",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/diagnostics/DSH9xxx.md",

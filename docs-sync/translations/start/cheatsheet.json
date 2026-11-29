@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "2a7bed54beaf7442e33eda0b6ac0ff1406ecf33e73f732aa8aa2ded8ae31ede9",
-  "sourceRevision": "eac3b631e24ead068bb01e770a28e21d469f6ae9",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/cheatsheet.md",
@@ -12,5 +12,5 @@
     }
   ],
   "translationFile": "content/docs/start/cheatsheet.md",
-  "translationHash": "c9d4442fc97536060fea6b98c7abfad685943524ce535f8fcba6443eb247c96c"
+  "translationHash": "f2b4f55fef1cb83c5faca78329f7f302c536adeab330f8ff9e531ef0cca975c6"
 }

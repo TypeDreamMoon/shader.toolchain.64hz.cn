@@ -206,12 +206,12 @@ module names them, so they are private.
 
 ## Plugin dependencies
 
-`DreamShader.uplugin` enables exactly two other plugins. Both are used only by `DreamShaderEditor`.
+`DreamShader.uplugin` enables exactly two other plugins. Both are used only by the editor modules: `WebSocketNetworking` by `DreamShaderEditor`, `SQLiteCore` by `DreamShaderEditor` and `DreamShaderCompiler`.
 
 | Plugin | Enabled | Where it is actually used |
 | :-- | :-- | :-- |
 | `WebSocketNetworking` | yes | One place: the live-preview WebSocket server. The editor bridge loads `IWebSocketNetworkingModule` by name, starts a server on port **17864**, and streams preview frames as raw binary WebSocket frames carrying a `[4-byte length][1-byte type tag][payload]` envelope. See [Editor bridge](/en/docs/plugin/tools/bridge). |
-| `SQLiteCore` | yes | Two translation units, one file: `<Project>/Saved/DreamShader/Bridge/bridge.db`. The workspace service creates the schema and writes the settings-alias, material-expression and Substrate-builtin tables; the diagnostics store writes the `diagnostics` table. The database is a **cache for the VSCode and Rider language extensions** — nothing in the plugin reads it back. See [Workspace](/en/docs/plugin/tools/workspace). |
+| `SQLiteCore` | yes | One file: `<Project>/Intermediate/DreamSource/shader.db`, through `FDreamShaderDatabase` in `DreamShaderCompiler` (which links `SQLiteCore` too). The workspace service writes the settings-alias, material-expression and Substrate-builtin tables and the manifest documents; the diagnostics store writes the `diagnostics` table; the compiler service and `dsc index` write `source_index`. The database is **output for the VSCode and Rider language extensions** — nothing in the plugin reads a row back for its own work. See [Bridge](/en/docs/plugin/tools/bridge#shaderdb). |
 
 ## Pages
 
@@ -315,5 +315,5 @@ resolved at bind time, by the resolver the host hands the binder.
 - [Generation](/en/docs/generation/pipeline) — what an emitted asset looks like
 - [Commandlet](/en/docs/tools/commandlet) — `-run=DreamShader`, the headless entry point
 - [Editor bridge](/en/docs/plugin/tools/bridge) — the WebSocket server and request-file protocol
-- [Workspace](/en/docs/plugin/tools/workspace) — the `bridge.db` cache and the exported manifests
+- [Workspace](/en/docs/plugin/tools/workspace) — the `shader.db` documents it exports
 - [Contributing](/en/docs/plugin/contributing) — building the plugin from source

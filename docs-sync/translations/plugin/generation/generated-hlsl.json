@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "997e1931823d6a8cd37accc7f4842d6172bfcc0af333ba85cfc160f907120d46",
-  "sourceRevision": "ef80c89352d0e7a8571f0e651f3b664930ef4e97",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/generation/generated-hlsl.md",

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "8a5ad46f08362e9c70fca5e3af1d3c64269b2e38f10a9bd4d6c235629f64bef2",
-  "sourceRevision": "651887c2df69a774cf6ffbf0d360777af6850b64",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/getting-started/first-material.md",

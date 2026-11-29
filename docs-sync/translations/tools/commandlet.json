@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "de4b7d51e168aab201a0d41b5e9f4c683ae36807db0747d5485656455162d7ed",
-  "sourceRevision": "fe9b1749ce85fe93bed2e930e608d9a2d9dc4372",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/commandlet.md",
@@ -12,5 +12,5 @@
     }
   ],
   "translationFile": "content/docs/tools/commandlet.md",
-  "translationHash": "88cf8f8ecdcc83322d9702f6f781287dccbc627ba2cb0f5d9df2def7a3508df5"
+  "translationHash": "4e7e9a87180b5cdb6718b1c9118a32dd2400af2f63dde4eb4e85844003028035"
 }

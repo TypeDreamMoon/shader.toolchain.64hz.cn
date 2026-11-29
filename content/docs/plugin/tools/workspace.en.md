@@ -23,7 +23,9 @@ editor command that writes it and launches an external editor on it.
 <SourceDirectory>/DreamShader.code-workspace
 ```
 
-`<SourceDirectory>` is the *Source Directory* project setting, default `<Project>/DShader`. The
+`<SourceDirectory>` is the project's source directory: *Project Settings ▸ Dream Source ▸ Shader ▸
+Source Directory*, default `<Project>/DreamSource/Shader`, or the legacy `<Project>/DShader` while only
+that one exists — see [DreamSource layout](/en/docs/settings/project#dreamsource-layout). The
 directory is created if it does not exist. The file is written UTF-8 without a BOM, pretty-printed by
 Unreal's JSON writer (tab indentation):
 
@@ -36,7 +38,7 @@ Unreal's JSON writer (tab indentation):
 		},
 		{
 			"name": "Plugin: MoonToon",
-			"path": "../Plugins/MoonToon/DShader"
+			"path": "../../Plugins/MoonToon/DreamSource/Shader"
 		}
 	],
 	"settings": {
@@ -53,7 +55,7 @@ Unreal's JSON writer (tab indentation):
 ```
 
 One `folders` entry per source root: the project root is always first and always `"."` (the workspace
-file lives in it), then one entry per plugin that ships a `DShader` folder, named `Plugin: <Name>`
+file lives in it), then one entry per plugin that ships a `DreamSource/Shader` (or legacy `DShader`) folder, named `Plugin: <Name>`
 and pointed at a path relative to the workspace file. A root that has no relative form — an engine
 plugin on a different drive — gets its absolute path instead. See
 [Source files](/en/docs/language/file-model#source-roots).
@@ -93,13 +95,13 @@ The command performs five steps, in this order:
 
 | Step | Action | On failure |
 | :-- | :-- | :-- |
-| 1 | Re-export `material-expressions.json` | logged, command continues |
-| 2 | Re-export `settings.json`, and [`pass-keys.json`](#pass-keysjson) right after it *(since 2.1.0)* | logged, command continues |
-| 3 | Re-export `substrate-builtins.json` | logged, command continues |
+| 1 | Rewrite the `material-expressions` document of `shader.db` | logged, command continues |
+| 2 | Rewrite the `settings` document, and [`pass-keys`](#pass-keys) right after it *(since 2.1.0)* | logged, command continues |
+| 3 | Rewrite the `substrate-builtins`, `preprocessor-defines` and `builtin-catalog` documents | logged, command continues |
 | 4 | Write `DreamShader.code-workspace` | toast + warning, command **aborts** |
 | 5 | Launch an editor on the workspace file (fallback chain below) | toast + warning |
 
-Steps 1–3 are the same three manifests the [bridge](/en/docs/plugin/tools/bridge#manifests) writes at editor startup;
+Steps 1–3 are the same manifests the [bridge](/en/docs/plugin/tools/bridge#documents) writes at editor startup;
 opening the workspace refreshes them so an extension that has just been installed sees current data
 without an editor restart.
 
@@ -199,28 +201,35 @@ plugin GitHub release; see [Release](/en/docs/plugin/contributing/release).
 
 ### What an extension consumes
 
-Every artifact an extension reads or writes lives under `<Project>/Saved/DreamShader/Bridge/`, plus
-the loopback WebSocket endpoint. The full schemas are on [Editor bridge](/en/docs/plugin/tools/bridge).
+An extension reads `<Project>/Intermediate/DreamSource/shader.db`, writes request files under
+`<Project>/Intermediate/DreamSource/Shader/Bridge/`, and talks to the loopback WebSocket endpoint. The
+full schemas are on [Editor bridge](/en/docs/plugin/tools/bridge).
 
 | Artifact | Direction | Contents |
 | :-- | :-- | :-- |
-| `Requests/*.json` | extension → editor | Recompile, clean and one-shot preview commands; see [request files](/en/docs/plugin/tools/bridge#request-files). |
-| `diagnostics.json` | editor → extension | All current diagnostics, grouped by source file. |
-| `diagnostics/index.json` + `diagnostics/<md5>.json` | editor → extension | The same data sharded per file, for incremental reads. |
-| `bridge.db` | editor → extension | SQLite mirror of the diagnostics and the three manifests. |
-| `material-expressions.json` | editor → extension | Reflected `UMaterialExpression` catalogue for `UE.Expression` completion *(since 1.2.10)*. |
-| `settings.json` | editor → extension | `ShadingModel` / `BlendMode` / `MaterialDomain` alias tables. |
-| `substrate-builtins.json` | editor → extension | `Substrate.*` builtin catalogue with snippets; `supported: false` below UE 5.4. |
-| `pass-keys.json` | editor → extension | What a `.dsp` may say, for completion; `supported: false` below UE 5.8 — [below](#pass-keysjson) *(since 2.1.0)*. |
-| `preview.json` + `Preview/*.png` | editor → extension | Result manifest and image for a one-shot preview. |
+| `Shader/Bridge/Requests/*.json` | extension → editor | Recompile, clean and one-shot preview commands; see [request files](/en/docs/plugin/tools/bridge#request-files). |
+| `shader.db` `diagnostics` | editor → extension | All current diagnostics, one row per source file. |
+| `shader.db` `documents` `material-expressions` | editor → extension | Reflected `UMaterialExpression` catalogue for `UE.Expression` completion *(since 1.2.10)*; also row by row in `material_expressions`. |
+| `shader.db` `documents` `settings` | editor → extension | `ShadingModel` / `BlendMode` / `MaterialDomain` alias tables; also row by row in `settings_mappings`. |
+| `shader.db` `documents` `substrate-builtins` | editor → extension | `Substrate.*` builtin catalogue with snippets; `supported: false` below UE 5.4; also row by row in `substrate_builtins`. |
+| `shader.db` `documents` `pass-keys` | editor → extension | What a `.dsp` may say, for completion; `supported: false` below UE 5.8 — [below](#pass-keys) *(since 2.1.0)*. |
+| `shader.db` `documents` `preprocessor-defines`, `builtin-catalog` | editor → extension | The define table `#if` reads; the binder's node catalog. |
+| `shader.db` `source_index` | editor → extension | The [symbol index](/en/docs/plugin/tools/bridge#symbol-index) of every compiled source. |
+| `shader.db` `documents` `preview` + `Shader/Preview/*.png` | editor → extension | Result and image for a one-shot preview. |
 | `ws://127.0.0.1:17864` | bidirectional | Streaming preview with orbit control; see [WebSocket protocol](/en/docs/plugin/tools/bridge#websocket-server). |
 
-### `pass-keys.json`
+> [!NOTE]
+> *(DreamSource layout)* An extension from before it reads `Saved/DreamShader/Bridge/` and finds nothing new
+> there; update it with the plugin. An extension that knows the layout falls back to the old folder when
+> `shader.db` does not exist, so it still works against an older plugin.
 
-*(since 2.1.0)* The vocabulary of a [`.dsp`](/en/docs/language-v2/passes), for an editor's completion:
-`<Project>/Saved/DreamShader/Bridge/pass-keys.json`, schema `DreamShader.PassKeys`, version `1`, with a
-`generatedAt` timestamp. It is written with `settings.json` — at bridge startup and on *Open Dream Shader
-Workspace* — because the layer names it ends with are a project setting. It has no `bridge.db` table.
+### `pass-keys`
+
+*(since 2.1.0)* The vocabulary of a [`.dsp`](/en/docs/language-v2/passes), for an editor's completion: the
+`pass-keys` document of `<Project>/Intermediate/DreamSource/shader.db` (before the DreamSource layout,
+`Saved/DreamShader/Bridge/pass-keys.json`), schema `DreamShader.PassKeys`, version `1`, with a
+`generatedAt` timestamp. It is written with the `settings` document — at bridge startup and on *Open Dream
+Shader Workspace* — because the layer names it ends with are a project setting. It has no row table.
 
 | Key | Contents |
 | :-- | :-- |
@@ -246,35 +255,34 @@ default) and `detail`.
 Running *Tools ▸ DreamShader ▸ Open Dream Shader Workspace (VSCode)* on a default project touches:
 
 ```text
-<Project>/DShader/DreamShader.code-workspace                    rewritten
-<Project>/Saved/DreamShader/Bridge/material-expressions.json    rewritten
-<Project>/Saved/DreamShader/Bridge/settings.json                rewritten
-<Project>/Saved/DreamShader/Bridge/pass-keys.json               rewritten (since 2.1.0)
-<Project>/Saved/DreamShader/Bridge/substrate-builtins.json      rewritten
-<Project>/Saved/DreamShader/Bridge/bridge.db                    tables replaced
+<Project>/DreamSource/Shader/DreamShader.code-workspace          rewritten
+<Project>/Intermediate/DreamSource/shader.db                     documents material-expressions, settings,
+                                                                 pass-keys (since 2.1.0), substrate-builtins,
+                                                                 preprocessor-defines, builtin-catalog rewritten;
+                                                                 the three row tables replaced
 ```
 
 and then launches, for a `code.cmd` candidate with *Open In New Window* left at its default:
 
 ```powershell
-%ComSpec% /C ""C:/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd"  "C:/Projects/MyGame/DShader/DreamShader.code-workspace""
+%ComSpec% /C ""C:/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd"  "C:/Projects/MyGame/DreamSource/Shader/DreamShader.code-workspace""
 ```
 
 With *Open In New Window* turned off, the same line carries the extra flag:
 
 ```powershell
-%ComSpec% /C ""C:/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd" --reuse-window "C:/Projects/MyGame/DShader/DreamShader.code-workspace""
+%ComSpec% /C ""C:/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd" --reuse-window "C:/Projects/MyGame/DreamSource/Shader/DreamShader.code-workspace""
 ```
 
 ## See also
 
 - [Editor bridge](/en/docs/plugin/tools/bridge) — the artifacts, request files and WebSocket protocol an extension drives
-- [Packages](/en/docs/tools/packages) — `DShader/Packages`, and which half of the package system the extension owns
+- [Packages](/en/docs/tools/packages) — `<SourceDirectory>/Packages`, and which half of the package system the extension owns
 - [Editor integration](/en/docs/tools/editor) — the Tools menu and toolbar entries that invoke this command
 - [Material Content Browser](/en/docs/plugin/tools/material-browser) — the *Open source* action that uses the file launcher
 - [VirtualFunction tools](/en/docs/plugin/tools/virtual-function-tools) — *OpenVirtualFunction* and its line/column jump
 - [Decompiler](/en/docs/tools/decompiler) — the *Export* entries and the post-export open
 - [Project settings](/en/docs/settings/project) — `SourceDirectory` and `bOpenInNewWindow`
 - [Source files](/en/docs/language/file-model) — what `.dsm`, `.dsh` and `.dsf` may each contain
-- [Custom Pass pipelines — `.dsp`](/en/docs/language-v2/passes) — the language `pass-keys.json` describes
+- [Custom Pass pipelines — `.dsp`](/en/docs/language-v2/passes) — the language the `pass-keys` document describes
 - [Release](/en/docs/plugin/contributing/release) — how extension assets are attached to a plugin release

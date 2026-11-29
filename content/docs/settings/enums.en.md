@@ -181,7 +181,7 @@ matter.
   the plugin itself gates are `Strata` / `Substrate`, which it registers only on UE 5.4 and newer.
 - Values carrying `Hidden` metadata are filtered out only in builds that keep editor-only data.
   Material generation is editor-only, so this is the configuration that applies in practice.
-- `Saved/DreamShader/Bridge/settings.json` exports these tables for editor completion. It
+- The `settings` document of `Intermediate/DreamSource/shader.db` exports these tables for editor completion. It
   de-duplicates by normalized alias, so it shows `"Default Lit"` but not `"DefaultLit"`. **Both still
   compile** — the manifest is a completion surface, not the acceptance set. See
   [Workspace](/en/docs/plugin/tools/workspace) and [Bridge](/en/docs/plugin/tools/bridge).
@@ -245,5 +245,5 @@ BlendMode      = BLEND_AlphaComposite
 - [Substrate builtins](/en/docs/builtins/substrate) — the UE 5.4+ Substrate surface
 - [Output bindings](/en/docs/plugin/language/output-bindings) — `Base.FrontMaterial` and the forced Substrate model
 - [Decompiler](/en/docs/tools/decompiler) — the canonical spellings written back out
-- [Workspace](/en/docs/plugin/tools/workspace) — the exported `settings.json` completion manifest
+- [Workspace](/en/docs/plugin/tools/workspace) — the exported `settings` completion document
 - [Diagnostics index](/en/docs/diagnostics) — every code

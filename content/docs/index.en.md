@@ -174,7 +174,7 @@ screen-space effects, compute shaders writing data textures.
 | [Decompiler](/en/docs/tools/decompiler) | Export existing materials, instances and Custom Pass pipelines to source |
 | [VirtualFunction tools](/en/docs/plugin/tools/virtual-function-tools) | Declare and sync existing functions |
 | [Workspace and editor extensions](/en/docs/plugin/tools/workspace) | VSCode workspace, VSCode and Rider plugins |
-| [Packages](/en/docs/tools/packages) | `DShader/Packages` shared libraries |
+| [Packages](/en/docs/tools/packages) | `DreamSource/Shader/Packages` shared libraries |
 | [Commandlet](/en/docs/tools/commandlet) | Headless compile and decompile |
 | [Editor bridge](/en/docs/plugin/tools/bridge) | Request files, WebSocket protocol, artifacts |
 | [AI agents](/en/docs/tools/ai-agents) | Agent guide, skills, MCP server, the authoring loop |
@@ -216,4 +216,4 @@ screen-space effects, compute shaders writing data textures.
 | Documentation site | <https://shader.toolchain.64hz.cn/> |
 | VSCode extension | <https://github.com/TypeDreamMoon/dreamshader-language-support> |
 | Rider plugin | <https://github.com/tsdaer/dreamshader-language-support> |
-| Changelog | [../CHANGELOG.md](https://github.com/TypeDreamMoon/DreamShader/blob/fe9b1749ce85fe93bed2e930e608d9a2d9dc4372/CHANGELOG.md) |
+| Changelog | [../CHANGELOG.md](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/CHANGELOG.md) |

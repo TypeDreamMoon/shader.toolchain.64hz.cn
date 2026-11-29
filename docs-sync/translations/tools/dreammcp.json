@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "932c81ae645b8d7191fae074388565dadbcfa7662421baf873ce6ae477e5adf6",
-  "sourceRevision": "ffa35565d341da61e29dd5361036eb40902e8e57",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/dreammcp.md",

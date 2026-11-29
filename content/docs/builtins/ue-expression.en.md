@@ -355,8 +355,8 @@ of any `UE.` call: a local at the head of each `Graph` body that reads the prope
   `UE.Expression(Class = "VertexColor").rgb`. See
   [Swizzle](/en/docs/plugin/graph/swizzle#swizzling-a-call-result).
 - `dsc export-catalog` writes out every class with its pins, properties, aliases and outputs — the
-  practical way to discover argument names. The editor also exports a manifest to
-  `Saved/DreamShader/Bridge/material-expressions.json`; see [Bridge](/en/docs/plugin/tools/bridge).
+  practical way to discover argument names. The editor also exports a manifest, the
+  `material-expressions` document of `Intermediate/DreamSource/shader.db`; see [Bridge](/en/docs/plugin/tools/bridge#documents).
 
 ## Diagnostics
 

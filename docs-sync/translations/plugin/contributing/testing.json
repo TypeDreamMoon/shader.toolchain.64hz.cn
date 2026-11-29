@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "9c59d97061ba00b5010a7f01915f5d058c741fbdfc5b59690a8db53f2cabaad5",
-  "sourceRevision": "0c4e9e0650420ecad6e96e55998fb11eafebf1e2",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/contributing/testing.md",
@@ -12,5 +12,5 @@
     }
   ],
   "translationFile": "content/docs/plugin/contributing/testing.md",
-  "translationHash": "da6512f4de2c94ea6ca8522a0d74997a022c59f5001dc6f328648fe13c23c1d2"
+  "translationHash": "f8c37df1a033718b5de41d46f3e07796386812434bba2658d0f32b93279686c1"
 }

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "status": "current",
-  "sourceHash": "a048c008a2ef6291670c9212d190ba76341aad9e786452c3bd17c7a621792692",
-  "sourceRevision": "90756f1edfe6b81996917286227c71d9d8a5f664",
+  "status": "outdated",
+  "sourceHash": null,
+  "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/api/material-instance.md",

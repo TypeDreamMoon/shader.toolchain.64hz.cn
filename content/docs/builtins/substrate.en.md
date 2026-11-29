@@ -40,8 +40,8 @@ Substrate classes of the running engine, and an engine before UE 5.4 has none.
 > [One source, two kinds of project](/en/docs/language-v2/substrate#one-source-two-kinds-of-project--substrate-).
 
 > [!NOTE]
-> The editor tooling reflects the engine. Below UE 5.4 the Bridge manifest
-> `Saved/DreamShader/Bridge/substrate-builtins.json` is written with an empty entry array,
+> The editor tooling reflects the engine. Below UE 5.4 the bridge's `substrate-builtins` document
+> (in `Intermediate/DreamSource/shader.db`) is written with an empty entry array,
 > `supported: false` and an `unsupportedReason` — so completion in the editor extensions offers
 > nothing. See [Bridge](/en/docs/plugin/tools/bridge).
 
@@ -583,8 +583,8 @@ Graph = {
 - The [decompiler](/en/docs/tools/decompiler) exports an existing Substrate graph back to source,
   deriving channel swizzles from each connection's write mask *(since 1.5.0)*, and writes each node
   under the name sources use — see [Decompiling](/en/docs/language-v2/substrate#decompiling).
-- The `Substrate.*` surface is exported for editor tooling to
-  `Saved/DreamShader/Bridge/substrate-builtins.json` (schema `DreamShader.SubstrateBuiltins`,
+- The `Substrate.*` surface is exported for editor tooling as the `substrate-builtins` document of
+  `Intermediate/DreamSource/shader.db` (schema `DreamShader.SubstrateBuiltins`,
   version 1), one entry per name with its `qualifiedName`, `className`, `outputType`,
   `isSubstrateOutput` and curated `parameters`. See [Bridge](/en/docs/plugin/tools/bridge).
 
@@ -698,6 +698,6 @@ Since 2.0.0 the same graph is
 - [Enum values](/en/docs/settings/enums) — `ShadingModel = "Substrate"` / `"Strata"`
 - [Calls](/en/docs/graph/calls) — named-argument syntax
 - [Node reuse](/en/docs/plugin/graph/node-reuse) — identical calls and nodes
-- [Bridge](/en/docs/plugin/tools/bridge) — `substrate-builtins.json` and the editor completion manifest
+- [Bridge](/en/docs/plugin/tools/bridge) — the `substrate-builtins` document and the editor completion manifest
 - [Decompiler](/en/docs/tools/decompiler) — exporting an existing Substrate graph back to source
 - [Diagnostics index](/en/docs/diagnostics) — every code

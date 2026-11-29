@@ -197,7 +197,7 @@ The editor-level tests all use the same scaffolding.
 | Helper | Behaviour |
 | :-- | :-- |
 | `MakeUniqueTestAssetName(Prefix)` | `<Prefix>_<GUID digits>` — no two runs collide. |
-| `GetAutomationSourceDirectory()` | `<SourceDirectory>/Tests/Automation`, i.e. `DShader/Tests/Automation` by default. |
+| `GetAutomationSourceDirectory()` | `<SourceDirectory>/Tests/Automation`, i.e. `DreamSource/Shader/Tests/Automation` by default. |
 | `WriteAutomationSourceFile(...)` | Writes the test's `.dsm` / `.dsf` there as UTF-8 without BOM. Failure message: `Failed to write DreamShader automation source file '{Path}'.` |
 | `MakeAutomationObjectPath(Name)` | `/Game/DreamShaderTests/Automation/<Name>.<Name>` |
 | `FScopedDreamShaderAutomationArtifacts` | RAII cleanup: deletes every registered asset with `ObjectTools::DeleteObjectsUnchecked`, then every registered source file. |
@@ -217,7 +217,7 @@ Every declaration, by translation unit.
 
 ### `DreamShaderAutomationTests.cpp` — 30 declarations
 
-Unless the notes say otherwise, each of these writes a source file into `DShader/Tests/Automation`,
+Unless the notes say otherwise, each of these writes a source file into `<SourceDirectory>/Tests/Automation`,
 generates from it, asserts against the generated asset, and deletes both on the way out.
 
 | Test | Macro | Notes |
@@ -365,9 +365,9 @@ Parity cases — ThinCustom and Graph twins of the same body, differing only in 
 
 ## The corpus
 
-`Tests/Corpus` lives under the **plugin**, not under the project's `DShader` tree, so it travels with
+`Tests/Corpus` lives under the **plugin**, not under the project's source directory, so it travels with
 the plugin and is never picked up by ordinary source discovery.
-[`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/0c4e9e0650420ecad6e96e55998fb11eafebf1e2/Tests/Corpus/README.md) is the reference for the tree, every golden
+[`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/Tests/Corpus/README.md) is the reference for the tree, every golden
 schema and every runner; this section is the map.
 
 | Layer | Sources | What a case does | Needs |
@@ -432,7 +432,7 @@ golden (`"entryPoint": "parse"`): since the 1.x parser retired in 2.0, its `defi
 read out of the legacy front end's AST and `FLegacyMigrationInfo` instead of an
 `FTextShaderDefinition`, under the same names. Every other layer has its own shape — `lang`, `ir`,
 `legacy`, `legacy-ir`, `decompile`, `migrate`, `compile`, `roundtrip` — documented in
-[`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/0c4e9e0650420ecad6e96e55998fb11eafebf1e2/Tests/Corpus/README.md). Two conventions they share:
+[`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/Tests/Corpus/README.md). Two conventions they share:
 `errorContains` / `warningsContain` / `infosContain` hold `DSHnnnn` codes rather than message text,
 and a `...Pending: true` flag (`textPending`, `irPending`, `graphPending`) skips the byte comparison
 of a golden nobody has reviewed yet — removing the flag is the reviewer's act, never the writer's.
@@ -521,7 +521,7 @@ Assertion and infrastructure messages the runners emit. Runtime substitutions ar
 
 The 1.x Generate runner and its `generation should …` messages are gone *(since 2.0.0)*: its fixtures
 are `Legacy/Compile/`, compiled through the 2.0 pipeline. The other layers' assertion messages are in
-their runners and in [`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/0c4e9e0650420ecad6e96e55998fb11eafebf1e2/Tests/Corpus/README.md).
+their runners and in [`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/Tests/Corpus/README.md).
 
 ## Example
 
