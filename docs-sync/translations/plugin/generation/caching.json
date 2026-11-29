@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "f7d27d3b36bf2c665a90ece74d75d9af0fdc12b8e111aa5fc8fdca56ec44ec0b",
   "sourceRevision": "90756f1edfe6b81996917286227c71d9d8a5f664",
   "sources": [
     {
       "path": "Docs/generation/caching.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "9de64ab43ce8",
-      "translationHash": "cae2a66ed47234d3af3019cb6f2c49c35e9c33cdfe4a2047ad4f6f917e1a5816"
+      "alignedRevision": "90756f1edfe6",
+      "alignedPage": "1a986d3eeab1",
+      "translationHash": "bb01f105a64a7c3271bc95f2b3aa590cce1096d04a168b720498dfe790dd25d1"
     }
   ],
   "translationFile": "content/docs/plugin/generation/caching.md",
-  "translationHash": "73bf9ddbaa1f2f4670f3d17b69cdee2d6deeac16c14800d39c6f9da5569bc441"
+  "translationHash": "cf2fd536f301a767c57e0c3e783023843f77ed9faa6d7b8f9aeb6aaa5aa04d72"
 }
