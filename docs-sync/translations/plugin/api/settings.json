@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "d8e3c999aa9a0944038c6d5b57db713dcaba3ab9966fec73e96c828cde5fac8a",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/api/settings.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "38ee3092ecd6",
-      "translationHash": "2c35389180f112d4ef0f4144d7b1432b53eb1b1db0e6c0d7481a75837eb8f15c"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "fadc9f4e2e7e",
+      "translationHash": "99ecd0f7870ba5b667e0a3a4eeb155aec686600d147e6f6159593651d5dada45"
     }
   ],
   "translationFile": "content/docs/plugin/api/settings.md",
-  "translationHash": "9164837bd149e91571c3e94c740a79290d40c06e5b0b4ccc567cde458d8e841d"
+  "translationHash": "411ec02374268c1d721f8524cae239bc639ccc21a2834c9f903ad127beb36a1d"
 }

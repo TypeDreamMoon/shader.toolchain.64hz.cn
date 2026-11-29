@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "87900ebfc0b1c52cc37cd8fc4065b9dc33fbb4653c3a5ea478ceab1777ca1479",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/language/virtual-function.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "640478c5b997",
-      "translationHash": "a3a880a5694ef9719df2920bc31116d8d50283f974782047f7bd4739d6d80fd0"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "62d436cdbfe9",
+      "translationHash": "746514a8f743507a39b035fd5b6834821d563fc40c53a2dfae3a6217c110c3f6"
     }
   ],
   "translationFile": "content/docs/plugin/language/virtual-function.md",
-  "translationHash": "b2acb3ac84bb4cf8533cde18ca0f4065c4a0480f6df87b0c9e31406531d743d2"
+  "translationHash": "f5676bc4589051f90a9cb2a6d2be3284b63b8c53d02c6d55f03b80b495cba0a4"
 }

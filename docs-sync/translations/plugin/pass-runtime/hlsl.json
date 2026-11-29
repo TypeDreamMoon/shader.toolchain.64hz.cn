@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "76272928d6c2ba07bb5a7c0fdb4ad5734c6fd774bf5f2bfcf11ef091d13b0d29",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/runtime/hlsl.md",
-      "alignedRevision": "5b20449bb49b",
-      "alignedPage": "00163ca9df86",
-      "translationHash": "019752728994e96b11ae6b4b45b18b5b64f6cd674fa5489791a466cea6b356f9"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "d0df30dc7727",
+      "translationHash": "634e3020948c6b7da283b45d376002a2d5c5ac221e9cf2e8fd06d945dba23eb0"
     }
   ],
   "translationFile": "content/docs/plugin/pass-runtime/hlsl.md",
-  "translationHash": "bf355b4270dfdc6703689b499af0e1912d306b1147f8e2e40c8585d587c9afd5"
+  "translationHash": "1959e99b1a913eb2292332cdfaa5b7e3879a01181d6ccfbd3a322d744a6baf08"
 }

@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "bdf86a37e6bca755b77c5c32ce4cb358fffc80a566fd5ae73c4015f0e9be9a7c",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/getting-started/first-material.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "4cc632ea12b7",
-      "translationHash": "c2b2ebef7c66d3d3ae283eb0335690a722847969bf4dd779939aa2c321854890"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "0b5bc0fd057d",
+      "translationHash": "ac230fe2de6089f14c28ba8b6fb4198a3d7df9e731af852ed8e428dbbe4d2968"
     }
   ],
   "translationFile": "content/docs/start/first-material.md",
-  "translationHash": "c498d14397598c875ae563ce326a2703ce7529ece6f6b1dc46ebafe1c2730c53"
+  "translationHash": "32beae4a53fbd32ca00ed164134185dffacef0f686a1c4d8653242ee366303bb"
 }

@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "59154848833cbcfe9722e4b428a94cbbf4f869b4ffd0a5243c6834cc36f53bb9",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/material-browser.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "83701381ac5c",
-      "translationHash": "f1be9a59e2f276e411cf77fd49bb756bb6c519166b635d552b66a688dfd12d8a"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "576eed1a4125",
+      "translationHash": "cda042fa90ccc9bfc97646add1c5768f931b6e70edf45d7f597c3879b97ad21b"
     }
   ],
   "translationFile": "content/docs/plugin/tools/material-browser.md",
-  "translationHash": "540fdf4f7f3464c9d4577be9b3211008897fbbb44b6d1aee56cfbbbeab956ecb"
+  "translationHash": "28e92971b9135a5974800ba4700df734ba1510210061af96688cf78da58f4090"
 }

@@ -12,7 +12,7 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 | 声明于 | — |
 | 类型 | 翻译单元 |
 | 扩展名 | `.dsm` 材质 · `.dsf` 函数 *(自 1.3.5 起)* · `.dsh` header |
-| 发现于 | 默认 `<Project>/DShader`，外加每个已启用插件的 `DShader`；可配置 |
+| 发现于 | 默认 `<Project>/DreamSource/Shader`，外加每个已启用插件的 `DreamSource/Shader`；可配置 —— 遗留的 `DShader` 文件夹仍会被读取，见 [DreamSource 布局](/docs/settings/project#dreamsource-layout) |
 | 由谁执行 | legacy 前端（`.dsh` 可以包含什么，每个文件一个 `Shader`）与绑定器（每个文件一种产物） *(自 2.0.0 起)* |
 
 ## 语法概览 [#synopsis]
@@ -81,22 +81,22 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 
 | 根 | 目录 | 可写 | 什么时候加入 |
 | :-- | :-- | :-- | :-- |
-| 项目 | *Source Directory*，默认 `<Project>/DShader` | 是 | 总是 |
-| *（每个插件一个）* | `<Plugin>/DShader` | 否 | 插件已启用、目录存在，且打开了 *Scan Plugin Source Directories* |
+| 项目 | *Source Directory*，默认 `<Project>/DreamSource/Shader`（或仅在它存在时使用遗留的 `<Project>/DShader`） | 是 | 总是 |
+| *（每个插件一个）* | `<Plugin>/DreamSource/Shader`，否则是遗留的 `<Plugin>/DShader` | 否 | 插件已启用、目录存在，且打开了 *Scan Plugin Source Directories* |
 
 每个根有自己的 `Packages` 文件夹，位于 `<Root>/Packages`。根是 import 解析的单位：一个 import specifier 在导入方所属的那个根的基准路径里解析，永远不在另一个根的基准路径里解析 —— 见 [`import`](/docs/language/imports#roots)。
 
 只有项目根是**可写**的。插件根和其他源码一样被发现、解析和编译，但编辑器从不改写它下面的文件：[VirtualFunction 同步](/docs/plugin/tools/virtual-function-tools) 会跳过它们，而每一个写源文件的编辑器操作都以项目根为目标。
 
 > [!NOTE]
-> 一个插件的 `DShader` 文件夹如果和已有的根重叠，会被忽略，并给出同时点名两者的警告。当 *Source Directory* 指向一个插件文件夹，或指向一个包含插件文件夹的目录时就会发生这种情况；没有这项检查，同一个文件就会属于两个根，它的 import 会按扫描顺序解析。
+> 一个插件的源文件夹如果和已有的根重叠，会被忽略，并给出同时点名两者的警告。当 *Source Directory* 指向一个插件文件夹，或指向一个包含插件文件夹的目录时就会发生这种情况；没有这项检查，同一个文件就会属于两个根，它的 import 会按扫描顺序解析。
 
 源码目录监视器为每个根注册一个监视，所以 *Auto Compile On Save* 对插件源码的触发和对项目源码完全一样。
 
 > [!NOTE]
-> 根列表是缓存的。编辑器打开期间创建的 `DShader` 文件夹，会在[材质内容浏览器](/docs/plugin/tools/material-browser) 里按下 **Refresh**（`F5`）时出现；它的 **watch** 只在启动时注册一次，会在下次编辑器启动时挂上，那个根的 *Auto Compile On Save* 从那时起才开始工作。
+> 根列表是缓存的。编辑器打开期间创建的插件源文件夹，会在[材质内容浏览器](/docs/plugin/tools/material-browser) 里按下 **Refresh**（`F5`）时出现；它的 **watch** 只在启动时注册一次，会在下次编辑器启动时挂上，那个根的 *Auto Compile On Save* 从那时起才开始工作。
 
-插件根下没声明 `Root=` 的文件，默认指向**该插件的挂载点**而不是 `/Game` —— `Plugins/MoonToon/DShader` 里的一个 `.dsm` 会在完全不写属性的情况下生成到 `/MoonToon`。写 `Root="/"` 可以回到 `/Game`。见[资产路径](/docs/generation/asset-paths#the-plugin-source-root-default)。
+插件根下没声明 `Root=` 的文件，默认指向**该插件的挂载点**而不是 `/Game` —— `Plugins/MoonToon/DreamSource/Shader` 里的一个 `.dsm` 会在完全不写属性的情况下生成到 `/MoonToon`。写 `Root="/"` 可以回到 `/Game`。见[资产路径](/docs/generation/asset-paths#the-plugin-source-root-default)。
 
 ## 文件发现 [#file-discovery]
 
@@ -108,7 +108,7 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 | 可生成文件 | `.dsm`、`.dsf`；2.0 线上还有 `.dss`、`.dsi` 以及 *(自 2.1.0 起)* `.dsp` —— 永远不含 `.dsh` | 任何根的 packages 目录下的 `.dsm` 文件 | 批量编译 / 全部生成 |
 
 > [!NOTE]
-> 这两条排除规则并不对称。全量源文件扫描会丢掉 packages 目录下的**每一个**文件；可生成扫描只丢掉 package 里的 **`.dsm`** 文件。因此放在 `DShader/Packages` 里的 `.dsf` 仍然会被当作可生成文件，全部生成时会产出函数资产 —— 2.0 线上 `.dss`、`.dsi` 或 `.dsp` 也一样。
+> 这两条排除规则并不对称。全量源文件扫描会丢掉 packages 目录下的**每一个**文件；可生成扫描只丢掉 package 里的 **`.dsm`** 文件。因此放在 `DreamSource/Shader/Packages` 里的 `.dsf` 仍然会被当作可生成文件，全部生成时会产出函数资产 —— 在 2.0 线上，那里的 `.dss`、`.dsi` 或 `.dsp` 也一样。
 
 *(自 2.0.0 起)* 用 `-All` 指定文件的命令行动词使用各自的扫描：
 
@@ -122,13 +122,13 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 
 | 目录 | 默认值 | 项目设置 |
 | :-- | :-- | :-- |
-| 源目录 | `<Project>/DShader` | *Source Directory* |
+| 源目录 | `<Project>/DreamSource/Shader` | *Source Directory*（*Project Settings ▸ Dream Source ▸ Shader*） |
 | Packages | `<Source>/Packages` | 由 *Source Directory* 推导；不能单独配置 |
-| 插件源目录 | `<Plugin>/DShader` | *Scan Plugin Source Directories*（只有开关，路径固定） |
-| 插件 packages | `<Plugin>/DShader/Packages` | 推导得出；不能单独配置 |
-| 生成的 shader | `<Project>/Intermediate/DreamShader/GeneratedShaders` | *Generated Shader Directory* |
+| 插件源目录 | `<Plugin>/DreamSource/Shader`（遗留 `<Plugin>/DShader`） | *Scan Plugin Source Directories*（只有开关，路径固定） |
+| 插件 packages | `<Plugin>/DreamSource/Shader/Packages` | 推导得出；不能单独配置 |
+| 生成的 shader | `<Project>/Intermediate/DreamSource/Shader/GeneratedShaders` | *Generated Shader Directory* |
 
-配置成相对路径时以项目目录为基准解析。项目的源目录、packages 目录和生成 shader 目录会在模块启动时创建；插件的 `DShader` 文件夹从不创建，只会被发现。见 [项目设置](/docs/settings/project) 和 [Packages](/docs/tools/packages)。
+配置成相对路径时以项目目录为基准解析。项目的源目录、packages 目录和生成 shader 目录会在模块启动时创建；插件的源文件夹从不创建，只会被发现。见 [DreamSource 布局](/docs/settings/project#dreamsource-layout) 和 [Packages](/docs/tools/packages)。
 
 ## 各类文件产出什么 [#what-each-kind-generates]
 
@@ -144,7 +144,7 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 
 - **扩展名按大小写不敏感比较。** `M_Water.DSM` 是材质文件。
 - **每个文件最多一个 `Shader`**（[`DSH2250`](/docs/plugin/diagnostics/dsh2xxx#dsh2250)）。到 1.9.x 为止，import 会在解析前内联成一段文本，因此这条限制是覆盖整个 import 闭包的；自 2.0.0 起，header 被单独读取，根本不能放 `Shader`，所以 import 永远不会带入一个。
-- `.dsh` 是放 `VirtualFunction` 声明的自然位置；编辑器的 *Create Virtual Function* 动作会在 `DShader/VirtualFunctions` 下写一个。见 [VirtualFunction 工具](/docs/plugin/tools/virtual-function-tools)。
+- `.dsh` 是放置 `VirtualFunction` 声明的自然位置；编辑器的 *Create Virtual Function* 动作会在 `DreamSource/Shader/VirtualFunctions` 下写一个。见 [VirtualFunction 工具](/docs/plugin/tools/virtual-function-tools)。
 - 只有 `.dsh` 可以被导入 *(自 2.0.0 起)*。导入 `.dsf` 或 `.dsm` 的 `import` 是 [`DSH2252`](/docs/plugin/diagnostics/dsh2xxx#dsh2252)：材质文件或函数文件各自单独编译，其他文件通过 [`VirtualFunction`](/docs/plugin/language/virtual-function) 使用它们产出的资产。
 
 ## 诊断 [#diagnostics]
@@ -165,7 +165,7 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 ## 示例 [#example]
 
 ```text
-<Project>/DShader/
+<Project>/DreamSource/Shader/
 ├── Materials/
 │   └── M_Water.dsm
 ├── Functions/
@@ -180,7 +180,7 @@ DreamShaderLang 的三种文件类型 —— `.dsm`、`.dsf` 和 `.dsh` —— �
 ```
 
 ```c
-// DShader/Shared/Common.dsh — header: helpers only
+// DreamSource/Shader/Shared/Common.dsh — header: helpers only
 Namespace(Name="Common")
 {
     Function ApplyTint(in vec3 color, in vec3 tint, out vec3 result) {
@@ -190,7 +190,7 @@ Namespace(Name="Common")
 ```
 
 ```c
-// DShader/Functions/F_Tint.dsf — function file: declares ShaderFunction blocks
+// DreamSource/Shader/Functions/F_Tint.dsf — function file: declares ShaderFunction blocks
 import "Shared/Common.dsh";
 
 ShaderFunction(Name="Functions/F_Tint")
@@ -211,7 +211,7 @@ ShaderFunction(Name="Functions/F_Tint")
 ```
 
 ```c
-// DShader/Materials/M_Water.dsm — material file: one Shader block
+// DreamSource/Shader/Materials/M_Water.dsm — material file: one Shader block
 import "Shared/Common.dsh";
 
 Shader(Name="Materials/M_Water")
@@ -242,7 +242,7 @@ Common.dsh    ->  (nothing)
 - [ShaderFunction](/docs/plugin/language/shader-function) —— `.dsf` 通常包含的块
 - [VirtualFunction](/docs/plugin/language/virtual-function) —— 从 `.dsh` 声明已有资产
 - [词法元素](/docs/language/lexical) —— 注释与字符串
-- [Packages](/docs/tools/packages) —— `DShader/Packages` 与 `@scope/name` 布局
+- [Packages](/docs/tools/packages) —— `DreamSource/Shader/Packages` 与 `@scope/name` 布局
 - [项目设置](/docs/settings/project) —— *Source Directory* 与 *Generated Shader Directory*
 - [Commandlet](/docs/tools/commandlet) —— 无界面地编译文件
 - [测试](/docs/plugin/contributing/testing) —— `Tests/Corpus` fixture 格式

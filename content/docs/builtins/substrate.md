@@ -32,7 +32,7 @@ description: "Substrate.*"
 > 项目还必须启用 Substrate（*Project Settings ▸ Engine ▸ Rendering ▸ Substrate*），Substrate 图才能在引擎里编译。DreamShader 会读这个设置*(自 2.0.0 起)*：`Shader` 的 `Substrate` 设置 —— `Legacy`、`Bridge` 或 `Native` —— 说明材质在开或不开它时的工程里怎么建，而 `Native` 在 Substrate 关闭时驱动 `FrontMaterial` 会报 [`DSH4382`](/docs/plugin/diagnostics/dsh4xxx#dsh4382)。见[一份源码，两种工程](/docs/language-v2/substrate#one-source-two-kinds-of-project--substrate-)。
 
 > [!NOTE]
-> 编辑器工具链跟随引擎。UE 5.4 以下，Bridge 清单 `Saved/DreamShader/Bridge/substrate-builtins.json` 被写成空条目数组、 `supported: false` 和一个 `unsupportedReason` —— 所以编辑器扩展的补全里什么都没有。参见 [Bridge](/docs/plugin/tools/bridge)。
+> 编辑器工具链跟随引擎。UE 5.4 以下，Bridge 的 `substrate-builtins` 文档（位于 `Intermediate/DreamSource/shader.db`）被写为空条目数组、`supported: false` 和一个 `unsupportedReason` —— 所以编辑器扩展的补全里没有任何内容。参见 [Bridge](/docs/plugin/tools/bridge)。
 
 ## 语法概要 [#synopsis]
 
@@ -510,7 +510,7 @@ Graph = {
 - Substrate 节点**参与节点复用**：两个参数值完全相同的 `Substrate.Slab(…)` 调用是同一个节点。参见[节点复用](/docs/plugin/graph/node-reuse)。
 - [`GraphFunction`](/docs/plugin/language/graph-function) 体内的 `Substrate.` 调用不会被提升为节点输入，因为没有 Custom 节点输入承载 Substrate 值；它留在 HLSL 文本中，并给出警告 [`DSH6316`](/docs/plugin/diagnostics/dsh6xxx#dsh6316)。
 - [反编译器](/docs/tools/decompiler)能把现有 Substrate 图导出回源码，并根据每条连接的写掩码推导通道 swizzle *（自 1.5.0 起）*，且按源码使用的名字写出每个节点 —— 参见[反编译](/docs/language-v2/substrate#decompiling)。
-- `Substrate.*` 接口导出给编辑器工具，以 `Saved/DreamShader/Bridge/substrate-builtins.json` （schema `DreamShader.SubstrateBuiltins`，版本 1），每个名字一条，含其 `qualifiedName`、`className`、`outputType`、 `isSubstrateOutput` 和精选的 `parameters`。参见 [Bridge](/docs/plugin/tools/bridge)。
+- `Substrate.*` 接口导出给编辑器工具，作为 `Intermediate/DreamSource/shader.db` 的 `substrate-builtins` 文档（schema `DreamShader.SubstrateBuiltins`，版本 1），每个名字一条，含其 `qualifiedName`、`className`、`outputType`、`isSubstrateOutput` 和精选的 `parameters`。参见 [Bridge](/docs/plugin/tools/bridge)。
 
 ## 诊断 [#diagnostics]
 
@@ -619,6 +619,6 @@ SubstrateAdd                          -> Surface                 (Substrate valu
 - [枚举值](/docs/settings/enums) — `ShadingModel = "Substrate"` / `"Strata"`
 - [调用](/docs/graph/calls) — 命名参数语法
 - [节点复用](/docs/plugin/graph/node-reuse) — 相同的调用与节点
-- [Bridge](/docs/plugin/tools/bridge) — `substrate-builtins.json` 与编辑器补全清单
+- [Bridge](/docs/plugin/tools/bridge) —— `substrate-builtins` 文档与编辑器补全清单
 - [反编译器](/docs/tools/decompiler) — 把已有的 Substrate 图导回源码
 - [诊断索引](/docs/diagnostics) — 每一种代码

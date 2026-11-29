@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "1f37e6321e0c048ea92fd197d95c75166fb3392183b92d99db9c2a334d998113",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/bridge.md",
-      "alignedRevision": "0c4e9e065042",
-      "alignedPage": "afca14832216",
-      "translationHash": "e2594b71d403f332a947a0065e2ee9986b71486d7f435596c17904eac915e845"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "f8e0af1dc2da",
+      "translationHash": "89c5b0c656ee04424be803cb3ea64e4352dc4a23a1fcfbf244801c81fb2b2006"
     }
   ],
   "translationFile": "content/docs/plugin/tools/bridge.md",
-  "translationHash": "0b04f1d8881cf3e7c8dfddc705075734c598a10f8f85e5f2683a99321e534fe3"
+  "translationHash": "54373804c2edd086b3c6a8290f4f97950d33cf1ba006e8fbab143ccb47c67cdc"
 }

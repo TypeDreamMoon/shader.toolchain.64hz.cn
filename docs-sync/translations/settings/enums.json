@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "c8c7bfe3e78dada8146307f476209f740f1ca73762b7413b2556eedc932c6088",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/settings/material-enums.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "117071d42d79",
-      "translationHash": "2644a4adfa744b07fbc2e97e199e1e40c8102be1fed2adeeae327be28ee886e1"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "ba00b634ccd8",
+      "translationHash": "b0d0c9eca67dd6623274f41fea33dc3cbeba1a3ed1a1892f49d199ab3ecdcd6e"
     }
   ],
   "translationFile": "content/docs/settings/enums.md",
-  "translationHash": "24feeaadf8bba717049802eb7c165aa8e774517d9237e638508c2df2d886fb88"
+  "translationHash": "acba74fe8c53de96debb5bcb2fd0fb19e05e56929eb7351d0475921cffce825c"
 }

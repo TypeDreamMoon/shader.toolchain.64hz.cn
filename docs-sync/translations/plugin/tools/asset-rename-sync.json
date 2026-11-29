@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "dcc244fe275396fed13c07d450206919427ab0681ab9b4a923b00920fe35f2b7",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/asset-rename-sync.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "5380f5476317",
-      "translationHash": "c76d884ac8513f9a465c41a4f50128467bb81a3e5edcc736a301a67cf439c93c"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "0244fdaefea1",
+      "translationHash": "085a2b7a80d6a1e8ea2b10d8e6480d97d12c252741807efe0697a55b1f3ff803"
     }
   ],
   "translationFile": "content/docs/plugin/tools/asset-rename-sync.md",
-  "translationHash": "3d6b18c2ebc7fd0eeb264b9708600ced73c940b1d6e4de781089a89779e44c12"
+  "translationHash": "b8fb8d8e8622b698f8890f71d4810151b11509d1dddcfd8bf5374d46728b956f"
 }

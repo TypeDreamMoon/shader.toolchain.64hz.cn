@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "50839d278b7af24010dee39f37bbdb843a8e57594973c9154459051c470723e3",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/generation/generated-hlsl.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "f36ae93592ff",
-      "translationHash": "bc9178cdf6827606112b105ee5bc5851bfc6a600ab5dbc152e0b6738c39b6cae"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "68a7d7053cd2",
+      "translationHash": "bc868299cd51863d3d596b75f09c0e1bdf1fb24799add55de973bea2a6de69f9"
     }
   ],
   "translationFile": "content/docs/plugin/generation/generated-hlsl.md",
-  "translationHash": "501d50da82ea0edf2ec9ab3eb9db8c30255f0db96b07a32c3a932864c7d18b4f"
+  "translationHash": "8a38fb6ac8c2e6b54507b1d8edf6b6eb2f282bbfd6ca1dd87adbb8a5351492c2"
 }

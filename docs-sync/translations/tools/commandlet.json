@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "e13cc9520a4b7a96900860d80d9552e0201a0078716a202186dce7159fb8d0f1",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/commandlet.md",
-      "alignedRevision": "fe9b1749ce85",
-      "alignedPage": "989b07e7cc26",
-      "translationHash": "2904118785df0591b34ef59dacca4f5cdcb0ce4c07dd5323373012d37fbe304d"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "0d806f536c00",
+      "translationHash": "6a09b906e4e77f1203adc753e425cc7b7f8e0c966d30e11cbee6f793094d9ce3"
     }
   ],
   "translationFile": "content/docs/tools/commandlet.md",
-  "translationHash": "4e7e9a87180b5cdb6718b1c9118a32dd2400af2f63dde4eb4e85844003028035"
+  "translationHash": "62ae1cc37382ad38eb07ce4c40ae7f422cc7ae0ca433035c5dbdd04a9bc53b99"
 }

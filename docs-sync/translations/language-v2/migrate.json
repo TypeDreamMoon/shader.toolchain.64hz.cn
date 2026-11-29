@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "2240d16d459e5708a532d4131e1772733ca5359fd7f36b19b3aba9db825d98d8",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/migrate.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "f37c03b24ee1",
-      "translationHash": "71fbe64753d2f0f59d136db82b7a3d90184a86d167f162e015817ae615b54883"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "e08e50b8879e",
+      "translationHash": "a77b9ee3f6ce1bb1d5b2f4b73278ed87b5e228e8415c285cd4a903c8044abd7f"
     }
   ],
   "translationFile": "content/docs/language-v2/migrate.md",
-  "translationHash": "aeceb0d28ef0a799fa0ef6cf3b506b5c6a9ec04edcf88aaf7919aa552edfd413"
+  "translationHash": "6728712d7b7c44e26314a357a14b22a5206b16dac4c3c42fef545b1379f22f07"
 }

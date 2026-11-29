@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "47cbb187a5b4d440175d89ccbe1717bbd4c874b1c3edee21cd12d3ae3001ae91",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/api/material-instance.md",
-      "alignedRevision": "90756f1edfe6",
-      "alignedPage": "7f64a5451c58",
-      "translationHash": "12a103994ffb7b7fb58f8ae0f033e6d7a57ef8a7df06156a29a509ee8f8afd97"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "3280a419322e",
+      "translationHash": "2e5c6593568e83bda8150e1af2d334948c759e8748db9b4f50b4a56036c589f7"
     }
   ],
   "translationFile": "content/docs/plugin/api/material-instance.md",
-  "translationHash": "9f1bc2c3d3c986cb91d37ed9eef3b102dc6ad2a821912862aeed3285f1be166e"
+  "translationHash": "547d6b618b5a3a47594a05e2e6b6aac4067e7efe13ceb53fc1f79c7f097f57a4"
 }

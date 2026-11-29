@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "56d6fae40c264186940f5596c9247e1736c69037193083e3bbd8af78c13a6fac",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/api/compiler-module.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "5fe897aaa082",
-      "translationHash": "205f13da19e3abbae1b9b4943a04b7a4e45297ca94e9544c5b4e958754b73d4e"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "6299daae360a",
+      "translationHash": "6913569213b9f1247763de5178bb69203a610ef62cd5d2d6eb74967b13c361b2"
     }
   ],
   "translationFile": "content/docs/plugin/api/compiler-module.md",
-  "translationHash": "7c2bd567cd23dd0920a30cc448c34f923119e3604b680ffe213c61ac59f53fec"
+  "translationHash": "9dbcee341a53914299f0c0806b519da78a323ad1fa8bef1ee7573807b1c7a55f"
 }

@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "4e6a75cfc89728a49518ae089f209ec6d32d36d8e87d9dfd846e69324f1b8f30",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/tools/workspace.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "4522ad1efddd",
-      "translationHash": "64ff5de0145db9dbc85f4bdf65373b500c4bd7239372c618d4f723b2d3849e79"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "726aca532d39",
+      "translationHash": "816351e4681e0f93860022d3e2fe0011630140388ee1510edd73b66ebbc6af3f"
     }
   ],
   "translationFile": "content/docs/plugin/tools/workspace.md",
-  "translationHash": "17c17c2af1f71c8cc48efdb74e5c04f6bb0676f19933631e3a69750ebc017cf4"
+  "translationHash": "7fdb5cc18d95f78fff195c5689ea4b9a6928b2d166742b3ad30f07fa38660894"
 }

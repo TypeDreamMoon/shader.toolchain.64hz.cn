@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "a38db51b8756bc4aecfc94b56e21336b373b9503e80e4ef7e97df6705e35f7ac",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/cheatsheet.md",
-      "alignedRevision": "5b20449bb49b",
-      "alignedPage": "355d451ccded",
-      "translationHash": "78d6c136df0fbb287a198406878d4244350c94aa39ce871f51dec583bd9efd2c"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "2c4f59e34e92",
+      "translationHash": "d7358208081d9e0a57f9ab5ab1a09df5a2a00958747fc9431782288f468618f5"
     }
   ],
   "translationFile": "content/docs/start/cheatsheet.md",
-  "translationHash": "f2b4f55fef1cb83c5faca78329f7f302c536adeab330f8ff9e531ef0cca975c6"
+  "translationHash": "7388d90a74d101e76156ca18f8b7ead366fa3c6605d4c94982855b3862870f47"
 }

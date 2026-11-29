@@ -241,7 +241,7 @@ float Pulse(float2 UV, float Gain)
 | `DreamShader.Lang2.CorpusIR.*` | `Tests/Corpus/IR/` —— 输入 `.dss`，输出 `DumpDreamShaderIRText` 基准 |
 | `DreamShader.Compiler2.{Smoke,Corpus,Parity}.*` | 端到端到真实资产，以及与同一材质 1.x 孪生版本的 `dump-graph` 差异对比 |
 
-要覆盖新的构造，往语料库树里放一个 `.dss`（外加一个可选的 `.expected.json`）—— 不需要 C++，不需要重新编译。基准格式记录在 [`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/Tests/Corpus/README.md) 中。
+要覆盖新的构造，往语料库树里放一个 `.dss`（外加一个可选的 `.expected.json`）—— 不需要 C++，不需要重新编译。基准格式记录在 [`Tests/Corpus/README.md`](https://github.com/TypeDreamMoon/DreamShader/blob/c7ed997ae587844abb8aade82d803ef52ce06eed/Tests/Corpus/README.md) 中。
 
 ## 另见 [#see-also]
 

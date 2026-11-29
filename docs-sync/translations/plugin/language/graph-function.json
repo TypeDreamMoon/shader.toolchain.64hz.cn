@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "c3d1c5ffa6f0cb08f545ff9f1ccfba1298432852ddd54ff4921e9977577679db",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/language/graph-function.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "8968441e561f",
-      "translationHash": "3942efabebdb794779eef6810957fe627e459198cd599ff8b5f81f9386de38c2"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "840d54d2d847",
+      "translationHash": "39f4d28d97365dd576baf3607713cf39e28d1c46f0bed504845979a80041a152"
     }
   ],
   "translationFile": "content/docs/plugin/language/graph-function.md",
-  "translationHash": "e79e87d5bbb941f06a1af59001a0225c7f120e9ca1b1c8ecf3e2a6f7abe71dc5"
+  "translationHash": "434e58cdb09cb9fba5f3b238c4b9c26f492545358f22c091b2d1c54f28c4297c"
 }

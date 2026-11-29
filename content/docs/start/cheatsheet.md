@@ -3,7 +3,7 @@ title: "DreamShaderLang 速查表"
 description: "DreamShaderLang 速查表"
 ---
 
-2.0 语言的一页：文件类型、每种文件的形态，以及最耗时的那些错误。本页上每个完整的源码都由测试套件编译。关于某一行背后的规则，请阅读[2.0 语言](/docs/language-v2)；关于某个错误码，请阅读[诊断](/docs/plugin/diagnostics/readme)，或以 JSON 形式查看同样的数据，[`diagnostics/codes.json`](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/Docs/diagnostics/codes.json)。
+2.0 语言的一页：文件类型、每种文件的形态，以及最耗时的那些错误。本页上每个完整的源码都由测试套件编译。关于某一行背后的规则，请阅读[2.0 语言](/docs/language-v2)；关于某个错误码，请阅读[诊断](/docs/plugin/diagnostics/readme)，或以 JSON 形式查看同样的数据，[`diagnostics/codes.json`](https://github.com/TypeDreamMoon/DreamShader/blob/c7ed997ae587844abb8aade82d803ef52ce06eed/Docs/diagnostics/codes.json)。
 
 `.dss` 是**带声明的 HLSL**：参数是 `uniform`，元数据依附于 `///` 行和 `#pragma` 行，一个 `export` 函数就是该资产。它不是 HLSL：不要从 HLSL、GLSL 或材质编辑器中猜测名称。
 
@@ -17,12 +17,12 @@ description: "DreamShaderLang 速查表"
 | `.dsh` | 共享辅助函数，通过 `#include "Path/File.dsh"` 引入 | 其自身不构建任何内容 |
 | `.dsm` / `.dsf` | 1.x 语言；仍可构建，新源码请写为 `.dss` | 与 1.x 相同 |
 
-`DShader/Props/M_Crate.dss` 配合 `export void M_Crate(…)` 构建出 `/Game/Props/M_Crate`：`DShader/` 下的文件夹，加上 `export` 的名称。`/// @name Other` 可重命名该资产。
+`DreamSource/Shader/Props/M_Crate.dss` 配合 `export void M_Crate(…)` 构建出 `/Game/Props/M_Crate`：`DreamSource/Shader/` 下的文件夹，加上 `export` 的名称。`/// @name Other` 可重命名该资产。
 
 ## 一个材质 [#a-material]
 
 ```hlsl
-// DShader/CheatSheet/M_CheatSheetSurface.dss -- a lit, textured surface with an optional pulsing edge glow
+// DreamSource/Shader/CheatSheet/M_CheatSheetSurface.dss -- a lit, textured surface with an optional pulsing edge glow
 #pragma material(Domain = Surface, BlendMode = Opaque, ShadingModel = DefaultLit)
 
 /// @group Surface   @sort 10   @default /Engine/EngineResources/WhiteSquareTexture
@@ -71,7 +71,7 @@ export void M_CheatSheetSurface(inout material m)   // the entry: this signature
 ## 一个 UI 材质 [#a-ui-material]
 
 ```hlsl
-// DShader/CheatSheet/M_CheatSheetPanel.dss -- a translucent UI panel: a soft vertical gradient and a scrolling band
+// DreamSource/Shader/CheatSheet/M_CheatSheetPanel.dss -- a translucent UI panel: a soft vertical gradient and a scrolling band
 #pragma material(Domain = UI, BlendMode = Translucent, ShadingModel = Unlit)
 
 /// @group Panel   @sort 10   @desc Base colour; alpha scales the opacity
@@ -141,7 +141,7 @@ static const <Type> <Name> = <value>;     // a constant, folded where it is used
 ## 材质函数 [#material-functions]
 
 ```hlsl
-// DShader/CheatSheet/MF_CheatSheetTiling.dss -- a material function: tiled UV plus the cell index
+// DreamSource/Shader/CheatSheet/MF_CheatSheetTiling.dss -- a material function: tiled UV plus the cell index
 /// @library CheatSheet|UV
 /// @param UV       The coordinates to tile.
 /// @param Scale    Tiles per UV unit.
@@ -167,7 +167,7 @@ export float2 MF_CheatSheetTiling(float2 UV, float Scale = 4.0, out float2 Cell)
 ## 实例 — `.dsi` [#instances--dsi]
 
 ```hlsl
-// DShader/CheatSheet/MI_CheatSheetSurface_Red.dsi
+// DreamSource/Shader/CheatSheet/MI_CheatSheetSurface_Red.dsi
 #pragma instance(Parent = "M_CheatSheetSurface")
 
 uniform float4 Tint = float4(0.9, 0.2, 0.15, 1.0);
@@ -179,7 +179,7 @@ uniform bool UseGlow = false;
 ## Custom Pass 管线 — `.dsp`（UE 5.8+） [#custom-pass-pipelines--dsp-ue-58]
 
 ```hlsl
-// DShader/Passes/CP_Highlight.dsp
+// DreamSource/Shader/Passes/CP_Highlight.dsp
 #pragma pipeline(Order = 100)
 
 /// @group Look

@@ -8,7 +8,7 @@ description: "从零开始编写一个 UI 域 Unlit 材质——分别以 .dss �
 ## 创建文件 [#create-the-file]
 
 ```text
-<Project>/DShader/Materials/M_DreamPulse.dss
+<Project>/DreamSource/Shader/Materials/M_DreamPulse.dss
 ```
 
 ```hlsl
@@ -50,7 +50,7 @@ export void M_DreamPulse(inout material m)
 ## 同一材质的 1.x 语法 [#the-same-material-in-1x-syntax]
 
 ```c
-// <Project>/DShader/Materials/M_DreamPulse.dsm
+// <Project>/DreamSource/Shader/Materials/M_DreamPulse.dsm
 Shader(Name="Materials/M_DreamPulse")
 {
     Properties = {

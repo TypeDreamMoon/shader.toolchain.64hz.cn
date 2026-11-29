@@ -184,7 +184,7 @@ description: "生成流程"
 ## 示例 [#example]
 
 ```c
-// DShader/Materials/M_Emissive.dsm
+// DreamSource/Shader/Materials/M_Emissive.dsm
 import "Common.dsh";
 
 ShaderFunction(Name="Functions/F_Tint")

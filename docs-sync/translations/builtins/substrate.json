@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "7f06b59c459beb614efd385b45310df4b6fb3d4cbdac6815258bc438744e5d2b",
   "sourceRevision": "8f8f03b8199e28e5b998a86340fd771b953c2893",
   "sources": [
     {
       "path": "Docs/builtins/substrate.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "7556d1bda3a0",
-      "translationHash": "9509957a1b9c3b335294fcc493afea1bafc32496f43a6ada5c46dc40c8825fc3"
+      "alignedRevision": "8f8f03b8199e",
+      "alignedPage": "d4b9818c8659",
+      "translationHash": "6dcd6b779d6e3bec9659f00a39fc23c3bf4a69b27c83dc2482e4449517076323"
     }
   ],
   "translationFile": "content/docs/builtins/substrate.md",
-  "translationHash": "87d6d88a335951e1e76c81e7d1c2c363cd429858a0071afda8902bdcfb2e6a29"
+  "translationHash": "9f50b59d365108e76972bb87ba650203daeb511a45ecd25a5062c62754862bd7"
 }

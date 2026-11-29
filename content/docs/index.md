@@ -165,7 +165,7 @@ DreamShader 将 **DreamShaderLang** 源文件——`.dsm`、`.dsf`、`.dsh`，�
 | [反编译器](/docs/tools/decompiler) | 把已有的材质、实例和 Custom Pass 管线导出为源文件 |
 | [VirtualFunction 工具](/docs/plugin/tools/virtual-function-tools) | 声明并同步已有的函数 |
 | [工作区与编辑器扩展](/docs/plugin/tools/workspace) | VSCode 工作区、VSCode 与 Rider 插件 |
-| [Package](/docs/tools/packages) | ``DShader/Packages`` 共享库 |
+| [Packages](/docs/tools/packages) | `DreamSource/Shader/Packages` 共享库 |
 | [Commandlet](/docs/tools/commandlet) | 无头编译与反编译 |
 | [编辑器 bridge](/docs/plugin/tools/bridge) | 请求文件、WebSocket 协议、产物 |
 | [AI 代理](/docs/tools/ai-agents) | 代理指南、技能、MCP 服务器、创作循环 |
@@ -207,4 +207,4 @@ DreamShader 将 **DreamShaderLang** 源文件——`.dsm`、`.dsf`、`.dsh`，�
 | 文档站点 | <https://shader.toolchain.64hz.cn/> |
 | VSCode 扩展 | <https://github.com/TypeDreamMoon/dreamshader-language-support> |
 | Rider 插件 | <https://github.com/tsdaer/dreamshader-language-support> |
-| 更新日志 | [../CHANGELOG.md](https://github.com/TypeDreamMoon/DreamShader/blob/8f8f03b8199e28e5b998a86340fd771b953c2893/CHANGELOG.md) |
+| 更新日志 | [../CHANGELOG.md](https://github.com/TypeDreamMoon/DreamShader/blob/c7ed997ae587844abb8aade82d803ef52ce06eed/CHANGELOG.md) |
