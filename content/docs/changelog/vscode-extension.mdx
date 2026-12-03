@@ -14,6 +14,19 @@ description: DreamShaderLang VSCode 扩展的版本更新记录，取自扩展�
 [DreamShader 插件](/docs/changelog/dreamshader)。
 </Callout>
 
+## 2.3.0 - 2026-11-27
+
+配合 DreamShader 2.3.0 的 DreamSource 目录布局。插件更旧的工程照常可用，仍从旧位置读取。
+
+- **源文件在 `DreamSource/Shader/`。** 扩展到插件现在存放源文件的位置去找，或者到 `Config/DefaultDreamSource.ini`
+  指定的位置；只有 `DShader/` 的工程照常可用，会提示一次已弃用，并提供 **DreamShader: Migrate to DreamSource**。
+  插件自带的源文件在 `<Plugin>/DreamSource/Shader` 里找，找不到再看 `<Plugin>/DShader`。包、锁文件、新建文件模板、
+  import 解析和文件监视都跟着解析出的目录走。
+- **编辑器的输出从 `Intermediate/DreamSource/shader.db` 读。** 诊断、材质表达式、设置、Substrate 内置、内置目录、
+  pass 键、预处理宏、预览结果和符号索引都从插件现在写的这一个 SQLite 数据库读，某部分的版本号变了才重读。没有这个文件时，
+  照旧读 `Saved/DreamShader/Bridge` 和 `Saved/DreamShader/Index`，并提示一次更新插件。
+- **需要 VS Code 1.147 或更高版本**（为了 `node:sqlite`）。
+
 ## 2.2.0 - 2026-10-14
 
 配合 2.1.2 之后的 DreamShader；2.1.0 起的功能在旧插件上照常可用。
