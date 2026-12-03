@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "bcfd73b335974b2ade36c825ee8134d385bac0b263b9d576c8d96358301144ac",
   "sourceRevision": "9456c0d45f6f2fbba25fc36c84256199cc1a8e00",
   "sources": [
     {
       "path": "Docs/graph/material-attributes.md",
-      "alignedRevision": "dce3a7afae92",
-      "alignedPage": "a0da99332b99",
-      "translationHash": "06d8957c5085fa1580e1684b1f8325d01b7e3e03fa4f9fb47b0c244bacff020d"
+      "alignedRevision": "9456c0d45f6f",
+      "alignedPage": "c55df0f22a38",
+      "translationHash": "730d36a4d2ef2ca12a94eb98ff735d8e8171b8cfa1c2eafaf76f463bf5b46b4a"
     }
   ],
   "translationFile": "content/docs/plugin/graph/material-attributes.md",
-  "translationHash": "679c600ee380d95d417be921638a3e72566bfbe381e6ab9fbf3baadec4bdf159"
+  "translationHash": "813131fcc3b73aa9b48c02cb819249ee7ea17d9952cdd21d4290b70eb8b31da9"
 }

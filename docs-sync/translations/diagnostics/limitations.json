@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "e02fb06abaa225fc21dc088baefc661edd7e0f06cc993a66978043dc7761341c",
   "sourceRevision": "9456c0d45f6f2fbba25fc36c84256199cc1a8e00",
   "sources": [
     {
       "path": "Docs/diagnostics/limitations.md",
-      "alignedRevision": "8f8f03b8199e",
-      "alignedPage": "8015b383a041",
-      "translationHash": "a14aba291c89c55e114b4384a1d76e64c6ff88c17739cf0ba662996ee4a593e5"
+      "alignedRevision": "9456c0d45f6f",
+      "alignedPage": "078eafadc3e5",
+      "translationHash": "1df4df535cc70b039e0edb7dab25661244fa5fca0d9838ea8a91ee8bf8b74691"
     }
   ],
   "translationFile": "content/docs/diagnostics/limitations.md",
-  "translationHash": "83ce1fb2ca1c4ce447d41a5a669bfb4fb2e05fc67f05ae5bf1245e068bca96c6"
+  "translationHash": "807c6bfd7f8bc2a583a6d5f66468e3bc8c696a7e21e71369de46125c9a983410"
 }
