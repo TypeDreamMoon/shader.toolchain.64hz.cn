@@ -3,7 +3,7 @@ title: "DreamShaderLang 速查表"
 description: "DreamShaderLang 速查表"
 ---
 
-2.0 语言的一页：文件类型、每种文件的形态，以及最耗时的那些错误。本页上每个完整的源码都由测试套件编译。关于某一行背后的规则，请阅读[2.0 语言](/docs/language-v2)；关于某个错误码，请阅读[诊断](/docs/plugin/diagnostics/readme)，或以 JSON 形式查看同样的数据，[`diagnostics/codes.json`](https://github.com/TypeDreamMoon/DreamShader/blob/2f53efb6757d8f90e770da1884efbaf3e110ed3a/Docs/diagnostics/codes.json)。
+2.0 语言的一页：文件类型、每种文件的形态，以及最耗时的那些错误。本页上每个完整的源码都由测试套件编译。关于某一行背后的规则，请阅读[2.0 语言](/docs/language-v2)；关于某个错误码，请阅读[诊断](/docs/plugin/diagnostics/readme)，或以 JSON 形式查看同样的数据，[`diagnostics/codes.json`](https://github.com/TypeDreamMoon/DreamShader/blob/9456c0d45f6f2fbba25fc36c84256199cc1a8e00/Docs/diagnostics/codes.json)。
 
 `.dss` 是**带声明的 HLSL**：参数是 `uniform`，元数据依附于 `///` 行和 `#pragma` 行，一个 `export` 函数就是该资产。它不是 HLSL：不要从 HLSL、GLSL 或材质编辑器中猜测名称。
 
