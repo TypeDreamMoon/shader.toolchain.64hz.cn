@@ -7,6 +7,7 @@ import {
   Synopsis,
   Wide,
 } from '@/components/mdx';
+import { ExtensionVersion, PluginVersion } from '@/components/mdx/current-version';
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Card, Cards } from 'fumadocs-ui/components/card';
@@ -37,8 +38,10 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     // Site-specific, see components/mdx/.
     D,
     Deprecated,
+    ExtensionVersion,
     Diag,
     Grammar,
+    PluginVersion,
     Since,
     Synopsis,
     Wide,

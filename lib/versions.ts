@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * The versions the homepage shows, read at build time from the release notes, so the
- * hero never lags a release: the plugin's page is generated from the plugin's own
+ * The versions the homepage and the changelog index (`<PluginVersion />`, `<ExtensionVersion />`)
+ * show, read at build time from the release notes, so neither lags a release: the plugin's page
+ * is generated from the plugin's own
  * `Docs/changelog/dreamshader.md`, and the extension's is the newest entry of
  * `changelog/vscode-extension`. A page that no longer says either fails the build
  * rather than showing a stale number.
