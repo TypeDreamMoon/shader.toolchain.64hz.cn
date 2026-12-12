@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "status": "unreviewed",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "fbf153f96c84dca3a357c46b86a4938117a058e051fd55c6b431cd618300f419",
   "sourceRevision": "d1b3a26a0f55bfac72fa1f6ce06545daef51115a",
   "sources": [
     {
       "path": "Docs/generation/caching.md",
-      "alignedRevision": "8f8f03b8199e",
-      "alignedPage": "f90c6b989080",
+      "alignedRevision": "00124d87deb1",
+      "alignedPage": "adb85568b4b6",
       "translationHash": "63ae91a0a36ea227759d5d3c381c6fa13c15eddf70b64364a056986ff02a6ce1"
     }
   ],
