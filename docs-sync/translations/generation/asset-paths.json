@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "cbb5e0a8122f010f430310d869bd863cbc2e0c4a9c22bcbf6a681d578a3524fd",
   "sourceRevision": "ca9c57ee459be839f7d932da0b868e1e201cb2d7",
   "sources": [
     {
       "path": "Docs/generation/asset-paths.md",
-      "alignedRevision": "8f8f03b8199e",
-      "alignedPage": "259c43bb8158",
-      "translationHash": "187f5b8d4dc173f5edc14ce5edc553450de8ee0a0839ecd030a98ec00103f570"
+      "alignedRevision": "ca9c57ee459b",
+      "alignedPage": "f85897afeba6",
+      "translationHash": "4a6206ae7ad7014807c540d697c9d0873aa5d1adc2a1c1a6797e0fb1f7ad965e"
     }
   ],
   "translationFile": "content/docs/generation/asset-paths.md",
-  "translationHash": "a56459583e1ccdba4364158b75cdd03203a70dbbc339695af6502f7dabb15d56"
+  "translationHash": "4d92a73e8f6603acbf2ed06860ddfbe3d1acbebd99614f3e60bda304cd420953"
 }

@@ -703,6 +703,8 @@ description: "DreamShader 诊断"
 | [DSH8277](/docs/plugin/diagnostics/dsh8xxx#dsh8277) | 信息 | '{0}' 未被改动：'{1}' 将其标记为 NoGeneration，只有指定该文件的编译才会构建它。 |
 | [DSH8278](/docs/plugin/diagnostics/dsh8xxx#dsh8278) | 警告 | '{0}' 从未被构建：'{1}' 将其标记为 NoGeneration，因此只有指定该文件的编译才会构建它，... |
 | [DSH8279](/docs/plugin/diagnostics/dsh8xxx#dsh8279) | 错误 | 父级 '{0}' 来自 '{1}'，后者将其标记为 NoGeneration，且它从未被构建，因此没有... |
+| [DSH8280](/docs/plugin/diagnostics/dsh8xxx#dsh8280) | 错误 | 无法从 '{1}' 构建 '{0}'，因为它属于现有源 '{2}'。请选择不同的资产路径。 |
+| [DSH8281](/docs/plugin/diagnostics/dsh8xxx#dsh8281) | 错误 | '{0}' 中的两个导出项解析为 '{1}'。请为每个导出项指定不同的资产路径。 |
 | [DSH8290](/docs/plugin/diagnostics/dsh8xxx#dsh8290) | 错误 | 无法读取 '{0}'。 |
 | [DSH8291](/docs/plugin/diagnostics/dsh8xxx#dsh8291) | 错误 | '{0}' 未能通过条件编译：{1}：{2} |
 | [DSH8292](/docs/plugin/diagnostics/dsh8xxx#dsh8292) | 错误 | 从 '{1}' 包含的 '{0}' 无法解析：{2}。 |

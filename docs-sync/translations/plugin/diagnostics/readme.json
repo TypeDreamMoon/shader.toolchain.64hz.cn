@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "status": "outdated",
-  "sourceHash": null,
+  "status": "current",
+  "sourceHash": "4154f91a36c10e21a7e1e0a85edde32b5e3994e88d6ee63c1603adcd8d562c97",
   "sourceRevision": "ca9c57ee459be839f7d932da0b868e1e201cb2d7",
   "sources": [
     {
       "path": "Docs/diagnostics/README.md",
-      "alignedRevision": "91dee3448997",
-      "alignedPage": "efe60afecc83",
-      "translationHash": "3923a8cc4d13d64231571e6e649c93867f172ec2608b353f5d39e39eb6016f53"
+      "alignedRevision": "ca9c57ee459b",
+      "alignedPage": "e61ac1bd55d2",
+      "translationHash": "10332a2f7c2bbab73ef4ce648f3e4b14eda847cd4e8d20493d9a4bbdf6659013"
     }
   ],
   "translationFile": "content/docs/plugin/diagnostics/readme.md",
-  "translationHash": "019cadbd3ef4c7b69daf759200ca27add8b6fe71caff00215fce17de531d4b2f"
+  "translationHash": "b976db269255f3917b4fcf3bd83428ed61315fe17901a2fc365a6ce8ff2c90bf"
 }
